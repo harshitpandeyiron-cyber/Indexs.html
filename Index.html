@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Clone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        
+        body {
+            background-color: #fafafa;
+            color: #262626;
+        }
+        
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: white;
+            border-bottom: 1px solid #dbdbdb;
+            padding: 10px 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            max-width: 975px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 22px;
+            font-weight: 300;
+            margin-top: 5px;
+        }
+        
+        .logo span:first-child {
+            font-weight: 600;
+        }
+        
+        .search-bar {
+            background: #fafafa;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            padding: 5px 10px;
+            width: 215px;
+            font-size: 14px;
+            text-align: center;
+            color: #8e8e8e;
+        }
+        
+        .nav-icons {
+            display: flex;
+            gap: 22px;
+        }
+        
+        .nav-icons i {
+            font-size: 20px;
+            cursor: pointer;
+        }
+        
+        /* Main Content */
+        .main-container {
+            max-width: 975px;
+            margin: 84px auto 30px;
+            display: flex;
+            gap: 20px;
+        }
+        
+        /* Stories */
+        .stories-container {
+            background: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            padding: 16px 0;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+        
+        .stories {
+            display: flex;
+            padding: 0 10px;
+            overflow-x: auto;
+            gap: 15px;
+        }
+        
+        .story {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 66px;
+        }
+        
+        .story-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            padding: 2px;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+        
+        .story-avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid white;
+            background: #ddd;
+        }
+        
+        .story-username {
+            font-size: 12px;
+            margin-top: 5px;
+            max-width: 66px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* Feed */
+        .feed {
+            flex: 2;
+        }
+        
+        .post {
+            background: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            margin-bottom: 24px;
+        }
+        
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+        }
+        
+        .post-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .post-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #ddd;
+        }
+        
+        .post-username {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .post-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(45deg, #e0e0e0, #f5f5f5);
+        }
+        
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 16px;
+        }
+        
+        .post-actions-left {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .post-actions i {
+            font-size: 22px;
+            cursor: pointer;
+        }
+        
+        .post-likes {
+            padding: 0 16px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .post-caption {
+            padding: 0 16px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .post-caption-username {
+            font-weight: 600;
+            margin-right: 5px;
+        }
+        
+        .post-time {
+            padding: 0 16px 12px;
+            color: #8e8e8e;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+        
+        .add-comment {
+            display: flex;
+            border-top: 1px solid #efefef;
+            padding: 10px 16px;
+        }
+        
+        .comment-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+        
+        .post-button {
+            color: #0095f6;
+            font-weight: 600;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            flex: 1;
+            position: sticky;
+            top: 84px;
+            height: fit-content;
+        }
+        
+        .profile-card {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .profile-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            margin-right: 15px;
+            background: #ddd;
+        }
+        
+        .profile-info {
+            flex: 1;
+        }
+        
+        .profile-username {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .profile-name {
+            color: #8e8e8e;
+            font-size: 14px;
+        }
+        
+        .switch-button {
+            color: #0095f6;
+            font-weight: 600;
+            font-size: 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .suggestions-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .suggestions-title {
+            color: #8e8e8e;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .see-all {
+            font-size: 12px;
+            font-weight: 600;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .suggestion {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .suggestion-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 10px;
+            background: #ddd;
+        }
+        
+        .suggestion-info {
+            flex: 1;
+        }
+        
+        .suggestion-username {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .suggestion-reason {
+            color: #8e8e8e;
+            font-size: 12px;
+        }
+        
+        .follow-button {
+            color: #0095f6;
+            font-weight: 600;
+            font-size: 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .footer-links {
+            margin-top: 25px;
+        }
+        
+        .footer-links a {
+            color: #c7c7c7;
+            font-size: 11px;
+            text-decoration: none;
+            margin-right: 8px;
+        }
+        
+        .copyright {
+            color: #c7c7c7;
+            font-size: 11px;
+            margin-top: 15px;
+        }
+        
+        /* Login Page */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .login-box {
+            background: white;
+            border: 1px solid #dbdbdb;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 10px;
+            width: 350px;
+        }
+        
+        .login-logo {
+            margin-bottom: 20px;
+        }
+        
+        .login-logo h1 {
+            font-size: 40px;
+            font-weight: 300;
+            margin-bottom: 15px;
+        }
+        
+        .login-logo h1 span:first-child {
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: 8px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 10px;
+            background: #fafafa;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #a8a8a8;
+        }
+        
+        .login-btn {
+            width: 100%;
+            background: #0095f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px;
+            font-weight: 600;
+            margin-top: 12px;
+            cursor: pointer;
+        }
+        
+        .login-btn:hover {
+            background: #0077c7;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+        }
+        
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: #dbdbdb;
+        }
+        
+        .divider-text {
+            padding: 0 15px;
+            color: #8e8e8e;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .facebook-login {
+            color: #385185;
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        
+        .forgot-password {
+            color: #00376b;
+            font-size: 11px;
+            cursor: pointer;
+        }
+        
+        .signup-box {
+            background: white;
+            border: 1px solid #dbdbdb;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 15px;
+            width: 350px;
+        }
+        
+        .signup-box a {
+            color: #0095f6;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .get-app {
+            text-align: center;
+            width: 350px;
+        }
+        
+        .get-app p {
+            margin: 15px 0;
+            font-size: 13px;
+        }
+        
+        .app-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .app-button {
+            height: 35px;
+            background: #333;
+            border-radius: 5px;
+            width: 120px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .sidebar {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .search-bar {
+                display: none;
+            }
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* Simple Icons */
+        .icon {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: currentColor;
+            border-radius: 2px;
+        }
+        
+        .icon-heart::before {
+            content: "♥";
+            color: inherit;
+        }
+        
+        .icon-comment::before {
+            content: "💬";
+        }
+        
+        .icon-send::before {
+            content: "📤";
+        }
+        
+        .icon-bookmark::before {
+            content: "🔖";
+        }
+        
+        .icon-home::before {
+            content: "🏠";
+        }
+        
+        .icon-search::before {
+            content: "🔍";
+        }
+        
+        .icon-compass::before {
+            content: "🧭";
+        }
+        
+        .icon-heart-nav::before {
+            content: "❤️";
+        }
+        
+        .icon-user::before {
+            content: "👤";
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="login-container">
+        <div>
+            <div class="login-box">
+                <div class="login-logo">
+                    <h1><span>Instagram</span></h1>
+                </div>
+                
+                <form id="login-form">
+                    <div class="form-group">
+                        <input type="text" id="username" placeholder="Phone number, username, or email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">Log In</button>
+                </form>
+                
+                <div class="divider">
+                    <div class="divider-line"></div>
+                    <div class="divider-text">OR</div>
+                    <div class="divider-line"></div>
+                </div>
+                
+                <div class="facebook-login">
+                    <span class="icon">f</span> Log in with Facebook
+                </div>
+                
+                <div class="forgot-password">Forgot password?</div>
+            </div>
+            
+            <div class="signup-box">
+                Don't have an account? <a href="#">Sign up</a>
+            </div>
+            
+            <div class="get-app">
+                <p>Get the app.</p>
+                <div class="app-buttons">
+                    <div class="app-button"></div>
+                    <div class="app-button"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main App -->
+    <div id="app" class="hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-container">
+                <div class="logo">
+                    <span>Instagram</span>
+                </div>
+                
+                <div class="search-bar">
+                    <span>Search</span>
+                </div>
+                
+                <div class="nav-icons">
+                    <span class="icon-home"></span>
+                    <span class="icon-send"></span>
+                    <span class="icon-compass"></span>
+                    <span class="icon-heart-nav"></span>
+                    <span class="icon-user" id="profile-icon"></span>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <div class="main-container">
+            <!-- Feed -->
+            <div class="feed">
+                <!-- Stories -->
+                <div class="stories-container">
+                    <div class="stories" id="stories-container">
+                        <!-- Stories loaded by JS -->
+                    </div>
+                </div>
+                
+                <!-- Posts -->
+                <div class="posts" id="posts-container">
+                    <!-- Posts loaded by JS -->
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Profile Card -->
+                <div class="profile-card">
+                    <div class="profile-avatar"></div>
+                    <div class="profile-info">
+                        <div class="profile-username">yourusername</div>
+                        <div class="profile-name">Your Name</div>
+                    </div>
+                    <button class="switch-button">Switch</button>
+                </div>
+                
+                <!-- Suggestions -->
+                <div class="suggestions">
+                    <div class="suggestions-header">
+                        <div class="suggestions-title">Suggestions For You</div>
+                        <button class="see-all">See All</button>
+                    </div>
+                    
+                    <div class="suggestions-list" id="suggestions-container">
+                        <!-- Suggestions loaded by JS -->
+                    </div>
+                </div>
+                
+                <!-- Footer Links -->
+                <div class="footer-links">
+                    <a href="#">About</a>
+                    <a href="#">Help</a>
+                    <a href="#">Press</a>
+                    <a href="#">API</a>
+                    <a href="#">Jobs</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Locations</a>
+                    <a href="#">Language</a>
+                </div>
+                
+                <div class="copyright">
+                    © 2023 INSTAGRAM FROM META
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fast loading data
+        const stories = [
+            { username: "johndoe" },
+            { username: "janedoe" },
+            { username: "mikesmith" },
+            { username: "sarahj" },
+            { username: "alexb" },
+            { username: "emilyw" },
+            { username: "davidl" }
+        ];
+
+        const posts = [
+            {
+                username: "traveler_jane",
+                likes: 245,
+                caption: "Beautiful sunset views from the mountains! #nature #sunset",
+                time: "2 HOURS AGO"
+            },
+            {
+                username: "foodie_mike",
+                likes: 189,
+                caption: "Delicious homemade pasta for dinner tonight! #food #cooking",
+                time: "5 HOURS AGO"
+            },
+            {
+                username: "art_lover",
+                likes: 321,
+                caption: "Working on my latest painting. Almost finished! #art #painting",
+                time: "1 DAY AGO"
+            }
+        ];
+
+        const suggestions = [
+            { username: "fashionista", reason: "Followed by johndoe" },
+            { username: "tech_guru", reason: "New to Instagram" },
+            { username: "fitness_fan", reason: "Followed by janedoe" },
+            { username: "bookworm", reason: "Suggested for you" },
+            { username: "photography_pro", reason: "Followed by mikesmith" }
+        ];
+
+        // DOM Elements
+        const loginPage = document.getElementById('login-page');
+        const app = document.getElementById('app');
+        const loginForm = document.getElementById('login-form');
+        const storiesContainer = document.getElementById('stories-container');
+        const postsContainer = document.getElementById('posts-container');
+        const suggestionsContainer = document.getElementById('suggestions-container');
+
+        // Fast login
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            loginPage.classList.add('hidden');
+            app.classList.remove('hidden');
+            loadContent();
+        });
+
+        // Fast content loading
+        function loadContent() {
+            // Load stories
+            stories.forEach(story => {
+                const storyElement = document.createElement('div');
+                storyElement.className = 'story';
+                storyElement.innerHTML = `
+                    <div class="story-avatar">
+                        <div class="story-avatar-inner"></div>
+                    </div>
+                    <div class="story-username">${story.username}</div>
+                `;
+                storiesContainer.appendChild(storyElement);
+         
